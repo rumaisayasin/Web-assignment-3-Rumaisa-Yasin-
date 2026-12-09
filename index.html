@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karakoram Trails | Home</title>
+<link rel="stylesheet" href="style.css">
+<!-- data.js is loaded first so the embedded script below can use it -->
+<script src="data.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <span class="brand">Karakoram Trails</span>
+  <nav aria-label="Main navigation"><ul>
+    <li><a href="index.html" aria-current="page">Home</a></li>
+    <li><a href="planner.html">Trip Planner</a></li>
+    <li><a href="registration.html">Booking Request</a></li>
+  </ul></nav>
+</header>
+<section class="hero"><div class="hero-inner">
+  <h1>Plan the north, price it in seconds.</h1>
+  <p>Pick tours from Hunza to Mohenjo-daro, see your quotation update live, and send a booking request when the budget fits.</p>
+  <!-- Inline JavaScript event handler (only used for this action) -->
+  <button class="btn" type="button" onclick="alert('Welcome to Karakoram Trails! Open the Trip Planner to build your journey.')">Say hello</button>
+</div></section>
+<main>
+  <section aria-labelledby="sum-h">
+    <h2 id="sum-h">Our tours at a glance</h2>
+    <div class="stats">
+      <div class="stat"><span>Tours available</span><strong id="statCount">–</strong></div>
+      <div class="stat"><span>Lowest price</span><strong id="statMin">–</strong></div>
+      <div class="stat"><span>Highest price</span><strong id="statMax">–</strong></div>
+    </div>
+  </section>
+  <section aria-labelledby="how-h">
+    <h2 id="how-h">How it works</h2>
+    <p>Browse nine tours in three categories, add them to a plan, and the planner works out your subtotal, group discount, service charge and final total. Check the total against your budget, then send a booking request.</p>
+    <p class="note"><strong>JavaScript required:</strong> the planner and booking form need JavaScript. If scripting is unavailable in your browser, please contact Karakoram Trails by phone or email and we will prepare the quotation for you.</p>
+  </section>
+</main>
+<footer>&copy; 2026 Karakoram Trails &mdash; sample data for a university assignment. | Rumaisa Yasin, Roll no 253</footer>
+<script>
+// Embedded JavaScript: summary calculated from data.js
+(function () {
+  let min = catalogue[0].price, max = catalogue[0].price;
+  for (let i = 1; i < catalogue.length; i++) {
+    if (catalogue[i].price < min) min = catalogue[i].price;
+    if (catalogue[i].price > max) max = catalogue[i].price;
+  }
+  document.getElementById("statCount").textContent = catalogue.length;
+  document.getElementById("statMin").textContent = "PKR " + min.toLocaleString();
+  document.getElementById("statMax").textContent = "PKR " + max.toLocaleString();
+})();
+</script>
+</body>
+</html>

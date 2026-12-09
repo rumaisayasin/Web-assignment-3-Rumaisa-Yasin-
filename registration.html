@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karakoram Trails | Booking Request</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <span class="brand">Karakoram Trails</span>
+  <nav aria-label="Main navigation"><ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="planner.html">Trip Planner</a></li>
+    <li><a href="registration.html" aria-current="page">Booking Request</a></li>
+  </ul></nav>
+</header>
+<main>
+  <h1>Booking request</h1>
+  <p>Use dummy details only. Fields marked * are required.</p>
+  <form id="bookingForm" class="panel" novalidate>
+    <fieldset>
+      <legend>Traveller details</legend>
+      <div class="field"><label for="fullName">Full name *</label>
+        <input type="text" id="fullName" name="fullName" autocomplete="name"><span class="err" id="err-fullName"></span></div>
+      <div class="field"><label for="email">Email *</label>
+        <input type="text" id="email" name="email" autocomplete="email"><span class="err" id="err-email"></span></div>
+      <div class="field"><label for="age">Age (16–65) *</label>
+        <input type="text" id="age" name="age" inputmode="numeric"><span class="err" id="err-age"></span></div>
+    </fieldset>
+    <fieldset>
+      <legend>Trip details</legend>
+      <div class="field"><label for="travelDate">Preferred date *</label>
+        <input type="date" id="travelDate" name="travelDate"><span class="err" id="err-travelDate"></span></div>
+      <div class="field"><label for="destination">Destination *</label>
+        <select id="destination" name="destination"><option value="">-- Select a tour --</option></select>
+        <span class="err" id="err-destination"></span></div>
+      <div class="field" role="radiogroup" aria-labelledby="styleLbl"><span class="lbl" id="styleLbl">Travel style</span>
+        <div class="inline">
+          <label><input type="radio" name="style" value="Solo" checked> Solo</label>
+          <label><input type="radio" name="style" value="Family"> Family</label>
+          <label><input type="radio" name="style" value="Group"> Group</label>
+        </div></div>
+    </fieldset>
+    <fieldset>
+      <legend>Extras (choose at least one) *</legend>
+      <div class="inline">
+        <label><input type="checkbox" name="extras" value="Hotel booking"> Hotel booking</label>
+        <label><input type="checkbox" name="extras" value="Airport pickup"> Airport pickup</label>
+        <label><input type="checkbox" name="extras" value="Local guide"> Local guide</label>
+        <label><input type="checkbox" name="extras" value="Travel insurance"> Travel insurance</label>
+      </div>
+      <span class="err" id="err-extras"></span>
+    </fieldset>
+    <div class="field"><label for="comments">Comments (max 200 characters)</label>
+      <textarea id="comments" name="comments" rows="4"></textarea>
+      <span class="count" id="count">0 / 200</span><span class="err" id="err-comments"></span></div>
+    <button type="submit" class="btn">Send request</button>
+    <button type="reset" class="btn alt">Reset</button>
+  </form>
+  <section id="confirmation" hidden aria-live="polite"></section>
+</main>
+<footer>No data is stored or sent anywhere. | Rumaisa Yasin, Roll no 253</footer>
+<script src="data.js"></script>
+<script src="registration.js"></script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karakoram Trails | Trip Planner</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <span class="brand">Karakoram Trails</span>
+  <nav aria-label="Main navigation"><ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="planner.html" aria-current="page">Trip Planner</a></li>
+    <li><a href="registration.html">Booking Request</a></li>
+  </ul></nav>
+</header>
+<main>
+  <h1>Trip planner</h1>
+  <p class="msg" id="message" role="status" aria-live="polite"></p>
+  <div class="layout">
+    <section class="panel" aria-labelledby="cat-h">
+      <h2 id="cat-h">Choose tours</h2>
+      <div class="filters">
+        <label for="search">Search by name<input type="text" id="search" placeholder="e.g. hunza"></label>
+        <label for="categoryFilter">Category<select id="categoryFilter"></select></label>
+        <button type="button" class="btn alt" id="resetFilters">Show all tours</button>
+      </div>
+      <div class="cards" id="catalogue"></div>
+      <p class="empty" id="noResults" hidden>No tours match your search. Try a shorter name or choose “All categories”.</p>
+    </section>
+    <aside class="panel" aria-labelledby="plan-h">
+      <h2 id="plan-h">Your plan</h2>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Tour</th><th>Qty</th><th>Cost</th><th><span class="sr">Remove</span></th></tr></thead>
+        <tbody id="planBody"></tbody>
+      </table></div>
+      <dl class="quote">
+        <dt>Distinct tours</dt><dd id="qItems">0</dd>
+        <dt>Subtotal</dt><dd id="qSub">PKR 0.00</dd>
+        <dt id="qDiscLabel">Discount</dt><dd id="qDisc">PKR 0.00</dd>
+        <dt>Service charge</dt><dd id="qService">PKR 0.00</dd>
+        <dt class="total">Final total</dt><dd class="total" id="qTotal">PKR 0.00</dd>
+      </dl>
+      <div class="field">
+        <label for="budget">Your budget (PKR)</label>
+        <input type="text" id="budget" inputmode="decimal" placeholder="e.g. 80000">
+        <button type="button" class="btn" id="checkBudget">Check budget</button>
+        <p class="msg" id="budgetResult" role="status" aria-live="polite"></p>
+      </div>
+      <button type="button" class="btn warn" id="clearPlan">Clear plan</button>
+    </aside>
+  </div>
+</main>
+<footer>Rules: <span id="rulesText"></span> | Rumaisa Yasin, Roll no 253</footer>
+<script src="data.js"></script>
+<script src="planner.js"></script>
+</body>
+</html>
